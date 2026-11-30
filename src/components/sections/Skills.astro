@@ -26,11 +26,11 @@ import SectionTitle from "../common/SectionTitle.astro"
           <ul class="flex justify-around gap-x-8 gap-y-8 md:justify-end">
             {category.skills.map((tech) => (
               <li class="group flex w-full max-w-16 flex-col items-center">
-                <div class="flex h-12 w-12 items-center justify-center transition-transform duration-300 group-hover:scale-150">
+                <div class="flex h-12 w-12 items-center justify-center transition duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:drop-shadow-[0_6px_10px_rgba(16,185,129,0.45)]">
                   <tech.icon class="h-10 w-10" />
                 </div>
 
-                <span class="mt-3 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                <span class="mt-3 text-center text-xs text-neutral-500 transition-colors duration-300 group-hover:text-emerald-700 dark:text-neutral-400 dark:group-hover:text-emerald-400">
                   {tech.name}
                 </span>
               </li>

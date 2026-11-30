@@ -36,11 +36,11 @@ export const hobbiesData: HobbyItem[] = [
   },
   {
     name: "Caminatas",
-    name_en: "Walking",
+    name_en: "Hiking",
     description:
       "Disfruto caminar para desconectarme de la rutina, explorar nuevos lugares y mantener un equilibrio entre concentración, actividad física y tiempo personal.",
     description_en:
-      "I enjoy walking to disconnect from routine, explore new places, and maintain a balance between focus, physical activity, and personal time.",
-    img: "/hobbies/WALKING.webp",
+      "I enjoy hiking to disconnect from routine, explore new places, and maintain a balance between focus, physical activity, and personal time.",
+    img: "/hobbies/HIKING.webp",
   },
 ]

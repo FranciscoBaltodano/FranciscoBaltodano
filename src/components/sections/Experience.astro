@@ -10,11 +10,30 @@ import SectionTitle from "@/components/common/SectionTitle.astro"
 >
   <SectionTitle en="Experience" es="Experiencia" />
 
-  <div class="relative">
+  <div class="relative" data-timeline>
     <!-- Línea de tiempo -->
     <div
-      class="absolute bottom-0 left-5 top-0 hidden w-px bg-neutral-200 sm:block dark:bg-neutral-800"
-    ></div>
+      data-timeline-line
+      class="absolute bottom-0 left-5 top-0 w-px bg-neutral-200 block dark:bg-neutral-800"
+    >
+      <!-- Relleno que crece con el scroll -->
+      <div
+        data-timeline-progress
+        class="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-emerald-700/30 via-emerald-500 to-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.6)] will-change-transform"
+      ></div>
+
+      <!-- Cabeza luminosa -->
+      <div
+        data-timeline-head
+        class="pointer-events-none absolute left-0 top-2.5 opacity-0 transition-opacity duration-500 will-change-transform"
+      >
+
+
+
+        <div class="absolute h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/20 blur-xl"></div>
+        <div class="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-300 shadow-[0_0_12px_3px_rgba(52,211,153,0.9)]"></div>
+      </div>
+    </div>
 
     <div class="space-y-10">
       {
@@ -22,14 +41,16 @@ import SectionTitle from "@/components/common/SectionTitle.astro"
           <article class="relative grid grid-cols-[40px_1fr] gap-5">
             <!-- Punto de la timeline -->
             <div class="relative flex justify-center">
-              <div
-                class:list={[
-                  "relative z-10 mt-1.5 h-2.5 w-2.5 rounded-full border-2 bg-white",
-                  "border-emerald-800 dark:border-emerald-500 dark:bg-neutral-950",
-                  index === 0 &&
-                    "ring-4 ring-emerald-100 dark:ring-emerald-950",
-                ]}
-              />
+<div
+  data-timeline-dot
+  class:list={[
+    "relative z-10 mt-1.5 h-2.5 w-2.5 rounded-full border-2 bg-white transition-all duration-500",
+    "border-neutral-300 dark:border-neutral-700 dark:bg-neutral-950",
+    "data-[active=true]:scale-125 data-[active=true]:border-emerald-600 data-[active=true]:bg-emerald-500 data-[active=true]:shadow-[0_0_14px_3px_rgba(16,185,129,0.55)]",
+    "dark:data-[active=true]:border-emerald-400 dark:data-[active=true]:bg-emerald-400",
+    index === 0 && "ring-4 ring-emerald-100 dark:ring-emerald-950",
+  ]}
+/>
             </div>
 
             <!-- Contenido -->
@@ -101,4 +122,67 @@ import SectionTitle from "@/components/common/SectionTitle.astro"
       }
     </div>
   </div>
+  <script>
+  document.querySelectorAll("[data-timeline]").forEach((root) => {
+    const line = root.querySelector("[data-timeline-line]");
+    const progress = root.querySelector("[data-timeline-progress]");
+    const head = root.querySelector("[data-timeline-head]");
+    const dots = Array.from(root.querySelectorAll("[data-timeline-dot]"));
+    if (!line || !progress || !head) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let current = 0;
+    let target = 0;
+    let raf = 0;
+
+    const measure = () => {
+      const rect = line.getBoundingClientRect();
+      if (!rect.height) return; // línea oculta en móvil
+      const anchor = window.innerHeight * 0.5;
+      target = Math.max(0, Math.min(rect.height, anchor - rect.top));
+      const inRange = anchor >= rect.top - 80 && anchor <= rect.bottom + 80;
+      head.style.opacity = inRange ? "1" : "0";
+    };
+
+    const render = () => {
+      const rect = line.getBoundingClientRect();
+      const h = rect.height || 1;
+      progress.style.transform = `scaleY(${current / h})`;
+      head.style.transform = `translate3d(0, ${current}px, 0)`;
+
+      dots.forEach((dot) => {
+        const r = dot.getBoundingClientRect();
+        const dotY = r.top + r.height / 2 - rect.top;
+        dot.dataset.active = String(current >= dotY);
+      });
+    };
+
+    const tick = () => {
+      const diff = target - current;
+      current += diff * 0.12; // suavizado: 0.06 flota más, 0.2 es más directo
+      if (Math.abs(diff) < 0.3) current = target;
+      render();
+      raf = Math.abs(target - current) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+
+    const onScroll = () => {
+      measure();
+      if (reduceMotion) {
+        current = target;
+        render();
+      } else if (!raf) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    measure();
+    current = target;
+    render();
+  });
+</script>
 </section>
