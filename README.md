@@ -48,15 +48,3 @@ workflows**.
 <p align="center">
   <sub>QA · Data · Automation · Continuous Improvement</sub>
 </p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FranciscoBaltodano/FranciscoBaltodano/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/FranciscoBaltodano/FranciscoBaltodano/output/github-contribution-grid-snake.svg">
-  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/FranciscoBaltodano/FranciscoBaltodano/output/github-contribution-grid-snake.svg">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FranciscoBaltodano/FranciscoBaltodano/output/github-contribution-grid-snake.gif">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/FranciscoBaltodano/FranciscoBaltodano/output/github-contribution-grid-snake-light.gif">
-  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/FranciscoBaltodano/FranciscoBaltodano/output/github-contribution-grid-snake-light.gif">
-</picture>
