@@ -1,18 +1,24 @@
-import React, { useState } from 'react';
-import { Search, X } from 'lucide-react';
+import React, { useState } from "react"
+import { Search, X } from "lucide-react"
 
-export default function CertificatesGallery({ certificates }: { certificates: string[] }) {
-  const [search, setSearch] = useState('');
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+export default function CertificatesGallery({
+  certificates,
+}: {
+  certificates: string[]
+}) {
+  const [search, setSearch] = useState("")
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
 
   const formatName = (filename: string) => {
     return filename
-      .replace(/\.(jpeg|jpg|png|webp)$/i, '')
-      .replace(/_/g, ' ')
-      .replace(/-/g, ' ');
-  };
+      .replace(/\.(jpeg|jpg|png|webp)$/i, "")
+      .replace(/_/g, " ")
+      .replace(/-/g, " ")
+  }
 
-  const filtered = certificates.filter(c => formatName(c).toLowerCase().includes(search.toLowerCase()));
+  const filtered = certificates.filter((c) =>
+    formatName(c).toLowerCase().includes(search.toLowerCase())
+  )
 
   return (
     <div className="space-y-6">
@@ -22,29 +28,29 @@ export default function CertificatesGallery({ certificates }: { certificates: st
         </div>
         <input
           type="text"
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-10 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-10 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
           placeholder="Buscar certificados... / Search certificates..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         {filtered.map((cert) => (
-          <div 
-            key={cert} 
+          <div
+            key={cert}
             className="group relative cursor-pointer overflow-hidden rounded-md border bg-muted transition-colors hover:border-foreground/50"
             onClick={() => setSelectedImage(cert)}
           >
             <div className="aspect-video w-full overflow-hidden">
-              <img 
-                src={`/certificates/${cert}`} 
+              <img
+                src={`/certificates/${cert}`}
                 alt={formatName(cert)}
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
             </div>
-            <div className="p-2 text-xs font-medium text-center truncate">
+            <div className="truncate p-2 text-center text-xs font-medium">
               {formatName(cert)}
             </div>
           </div>
@@ -58,23 +64,23 @@ export default function CertificatesGallery({ certificates }: { certificates: st
 
       {/* Modal */}
       {selectedImage && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+        <div
+          className="fixed inset-0 z-9999 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
           onClick={() => setSelectedImage(null)}
         >
-          <div 
+          <div
             className="relative max-h-full max-w-4xl overflow-hidden rounded-lg border bg-background shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute right-2 top-2 rounded-full bg-background/50 p-1.5 text-foreground/70 backdrop-blur-md transition-colors hover:bg-background hover:text-foreground focus:outline-none"
+              className="absolute top-2 right-2 rounded-full bg-background/50 p-1.5 text-foreground/70 backdrop-blur-md transition-colors hover:bg-background hover:text-foreground focus:outline-none"
             >
               <X className="h-5 w-5" />
               <span className="sr-only">Close</span>
             </button>
-            <img 
-              src={`/certificates/${selectedImage}`} 
+            <img
+              src={`/certificates/${selectedImage}`}
               alt={formatName(selectedImage)}
               className="max-h-[85vh] w-auto object-contain"
             />
@@ -85,5 +91,5 @@ export default function CertificatesGallery({ certificates }: { certificates: st
         </div>
       )}
     </div>
-  );
+  )
 }
